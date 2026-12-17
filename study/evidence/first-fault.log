@@ -1,0 +1,2 @@
+FATAL: test.sv:48: CACHE_MISMATCH asynchronous reset after population set=0 tag=0 expected_hit=0 observed_hit=1 expected_data=00 observed_data=ff
+       Time: 4054000  Scope: cache_contract_test.check_lookup
