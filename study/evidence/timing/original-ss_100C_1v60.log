@@ -1,0 +1,378 @@
+PORTS 15 9 96 192
+ time 1ns
+ capacitance 1pF
+ resistance 1kohm
+ voltage 1v
+ current 1mA
+ power 1nW
+ distance 1um
+BEGIN tag_hit max
+Startpoint: index[0] (input port clocked by bus)
+Endpoint: hit (output port clocked by bus)
+Path Group: bus
+Path Type: max
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                     0.10000    0.00000    0.00000   clock bus (rise edge)
+                                0.00000    0.00000   clock network delay (ideal)
+                                1.00000    1.00000 ^ input external delay
+    16    0.04174    0.10000    0.00000    1.00000 ^ index[0] (in)
+    21    0.04910    1.48534    1.22627    2.22627 ^ _305_/X (sky130_fd_sc_hd__lpflow_isobufsrc_1)
+     1    0.00225    0.35607    0.48566    2.71193 v _438_/Y (sky130_fd_sc_hd__a222oi_1)
+     1    0.00219    0.08822    0.68836    3.40029 v _439_/X (sky130_fd_sc_hd__a221o_1)
+     9    0.02851    2.00363    1.53806    4.93835 ^ _440_/Y (sky130_fd_sc_hd__nor4_1)
+     1    0.02000    0.70902    0.86481    5.80316 ^ _441_/Y (sky130_fd_sc_hd__o21bai_1)
+                     0.70902    0.00000    5.80316 ^ hit (out)
+                                           5.80316   data arrival time
+
+                     0.10000   10.00000   10.00000   clock bus (rise edge)
+                                0.00000   10.00000   clock network delay (ideal)
+                               -0.10000    9.90000   clock uncertainty
+                                0.00000    9.90000   clock reconvergence pessimism
+                               -1.00000    8.90000   output external delay
+                                           8.90000   data required time
+-----------------------------------------------------------------------------------------
+                                           8.90000   data required time
+                                          -5.80316   data arrival time
+-----------------------------------------------------------------------------------------
+                                           3.09684   slack (MET)
+
+
+END tag_hit max
+BEGIN tag_data max
+Startpoint: index[0] (input port clocked by bus)
+Endpoint: data_out[0] (output port clocked by bus)
+Path Group: bus
+Path Type: max
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                     0.10000    0.00000    0.00000   clock bus (rise edge)
+                                0.00000    0.00000   clock network delay (ideal)
+                                1.00000    1.00000 ^ input external delay
+    16    0.04174    0.10000    0.00000    1.00000 ^ index[0] (in)
+    21    0.04910    1.48534    1.22627    2.22627 ^ _305_/X (sky130_fd_sc_hd__lpflow_isobufsrc_1)
+     1    0.00225    0.35607    0.48566    2.71193 v _438_/Y (sky130_fd_sc_hd__a222oi_1)
+     1    0.00219    0.08822    0.68836    3.40029 v _439_/X (sky130_fd_sc_hd__a221o_1)
+     9    0.02851    2.00363    1.53806    4.93835 ^ _440_/Y (sky130_fd_sc_hd__nor4_1)
+     1    0.02000    0.26269    1.25573    6.19408 v _448_/X (sky130_fd_sc_hd__mux2_1)
+                     0.26269    0.00000    6.19408 v data_out[0] (out)
+                                           6.19408   data arrival time
+
+                     0.10000   10.00000   10.00000   clock bus (rise edge)
+                                0.00000   10.00000   clock network delay (ideal)
+                               -0.10000    9.90000   clock uncertainty
+                                0.00000    9.90000   clock reconvergence pessimism
+                               -1.00000    8.90000   output external delay
+                                           8.90000   data required time
+-----------------------------------------------------------------------------------------
+                                           8.90000   data required time
+                                          -6.19408   data arrival time
+-----------------------------------------------------------------------------------------
+                                           2.70592   slack (MET)
+
+
+END tag_data max
+BEGIN stored max
+Startpoint: _620_ (rising edge-triggered flip-flop clocked by bus)
+Endpoint: data_out[0] (output port clocked by bus)
+Path Group: bus
+Path Type: max
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                     0.10000    0.00000    0.00000   clock bus (rise edge)
+                                0.00000    0.00000   clock network delay (ideal)
+                     0.10000    0.00000    0.00000 ^ _620_/CLK (sky130_fd_sc_hd__dfrtp_1)
+     2    0.00373    0.08726    0.75609    0.75609 v _620_/Q (sky130_fd_sc_hd__dfrtp_1)
+     2    0.00451    0.08826    0.38375    1.13984 v _421_/X (sky130_fd_sc_hd__and3b_1)
+     1    0.00216    0.10690    0.78146    1.92130 v _426_/X (sky130_fd_sc_hd__o41a_1)
+     1    0.00219    0.08822    0.49079    2.41209 v _439_/X (sky130_fd_sc_hd__a221o_1)
+     9    0.02851    2.00363    1.53806    3.95015 ^ _440_/Y (sky130_fd_sc_hd__nor4_1)
+     1    0.02000    0.26269    1.25573    5.20588 v _448_/X (sky130_fd_sc_hd__mux2_1)
+                     0.26269    0.00000    5.20588 v data_out[0] (out)
+                                           5.20588   data arrival time
+
+                     0.10000   10.00000   10.00000   clock bus (rise edge)
+                                0.00000   10.00000   clock network delay (ideal)
+                               -0.10000    9.90000   clock uncertainty
+                                0.00000    9.90000   clock reconvergence pessimism
+                               -1.00000    8.90000   output external delay
+                                           8.90000   data required time
+-----------------------------------------------------------------------------------------
+                                           8.90000   data required time
+                                          -5.20588   data arrival time
+-----------------------------------------------------------------------------------------
+                                           3.69412   slack (MET)
+
+
+END stored max
+BEGIN write max
+Startpoint: index[1] (input port clocked by bus)
+Endpoint: _616_ (rising edge-triggered flip-flop clocked by bus)
+Path Group: bus
+Path Type: max
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                     0.10000    0.00000    0.00000   clock bus (rise edge)
+                                0.00000    0.00000   clock network delay (ideal)
+                                1.00000    1.00000 ^ input external delay
+    16    0.03504    0.10000    0.00000    1.00000 ^ index[1] (in)
+    21    0.04952    1.49757    1.23524    2.23524 ^ _315_/X (sky130_fd_sc_hd__lpflow_isobufsrc_1)
+    13    0.03992    1.22059    1.36807    3.60332 ^ _316_/Y (sky130_fd_sc_hd__nor2b_1)
+     1    0.00184    0.10243    0.94464    4.54795 v _382_/X (sky130_fd_sc_hd__mux2_1)
+                     0.10243    0.00000    4.54795 v _616_/D (sky130_fd_sc_hd__dfrtp_1)
+                                           4.54795   data arrival time
+
+                     0.10000   10.00000   10.00000   clock bus (rise edge)
+                                0.00000   10.00000   clock network delay (ideal)
+                               -0.10000    9.90000   clock uncertainty
+                                0.00000    9.90000   clock reconvergence pessimism
+                                           9.90000 ^ _616_/CLK (sky130_fd_sc_hd__dfrtp_1)
+                               -0.28209    9.61791   library setup time
+                                           9.61791   data required time
+-----------------------------------------------------------------------------------------
+                                           9.61791   data required time
+                                          -4.54795   data arrival time
+-----------------------------------------------------------------------------------------
+                                           5.06996   slack (MET)
+
+
+END write max
+BEGIN feedback max
+Startpoint: _634_ (rising edge-triggered flip-flop clocked by bus)
+Endpoint: _634_ (rising edge-triggered flip-flop clocked by bus)
+Path Group: bus
+Path Type: max
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                     0.10000    0.00000    0.00000   clock bus (rise edge)
+                                0.00000    0.00000   clock network delay (ideal)
+                     0.10000    0.00000    0.00000 ^ _634_/CLK (sky130_fd_sc_hd__dfrtp_1)
+     2    0.00403    0.09011    0.76001    0.76001 v _634_/Q (sky130_fd_sc_hd__dfrtp_1)
+     1    0.00184    0.10447    0.64037    1.40038 v _360_/X (sky130_fd_sc_hd__mux2_1)
+                     0.10447    0.00000    1.40038 v _634_/D (sky130_fd_sc_hd__dfrtp_1)
+                                           1.40038   data arrival time
+
+                     0.10000   10.00000   10.00000   clock bus (rise edge)
+                                0.00000   10.00000   clock network delay (ideal)
+                               -0.10000    9.90000   clock uncertainty
+                                0.00000    9.90000   clock reconvergence pessimism
+                                           9.90000 ^ _634_/CLK (sky130_fd_sc_hd__dfrtp_1)
+                               -0.28294    9.61706   library setup time
+                                           9.61706   data required time
+-----------------------------------------------------------------------------------------
+                                           9.61706   data required time
+                                          -1.40038   data arrival time
+-----------------------------------------------------------------------------------------
+                                           8.21668   slack (MET)
+
+
+END feedback max
+worst slack max 2.70592
+BEGIN tag_hit min
+Startpoint: tag[0] (input port clocked by bus)
+Endpoint: hit (output port clocked by bus)
+Path Group: bus
+Path Type: min
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                     0.10000    0.00000    0.00000   clock bus (rise edge)
+                                0.00000    0.00000   clock network delay (ideal)
+                                0.25000    0.25000 ^ input external delay
+    10    0.02289    0.10000    0.00000    0.25000 ^ tag[0] (in)
+     1    0.00227    0.06718    0.13913    0.38913 v _415_/Y (sky130_fd_sc_hd__xnor2_1)
+     9    0.02281    0.34261    0.28808    0.67721 ^ _419_/Y (sky130_fd_sc_hd__nand2_1)
+     1    0.02000    0.34703    0.45998    1.13719 v _441_/Y (sky130_fd_sc_hd__o21bai_1)
+                     0.34703    0.00000    1.13719 v hit (out)
+                                           1.13719   data arrival time
+
+                     0.10000    0.00000    0.00000   clock bus (rise edge)
+                                0.00000    0.00000   clock network delay (ideal)
+                                0.05000    0.05000   clock uncertainty
+                                0.00000    0.05000   clock reconvergence pessimism
+                                0.10000    0.15000   output external delay
+                                           0.15000   data required time
+-----------------------------------------------------------------------------------------
+                                           0.15000   data required time
+                                          -1.13719   data arrival time
+-----------------------------------------------------------------------------------------
+                                           0.98719   slack (MET)
+
+
+END tag_hit min
+BEGIN tag_data min
+Startpoint: tag[2] (input port clocked by bus)
+Endpoint: data_out[0] (output port clocked by bus)
+Path Group: bus
+Path Type: min
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                     0.10000    0.00000    0.00000   clock bus (rise edge)
+                                0.00000    0.00000   clock network delay (ideal)
+                                0.25000    0.25000 v input external delay
+    11    0.02079    0.10000    0.00000    0.25000 v tag[2] (in)
+     1    0.00243    0.13820    0.18559    0.43559 ^ _429_/Y (sky130_fd_sc_hd__a21oi_1)
+     9    0.02697    0.23798    0.27483    0.71042 v _440_/Y (sky130_fd_sc_hd__nor4_1)
+     1    0.02000    0.29841    0.63755    1.34797 ^ _448_/X (sky130_fd_sc_hd__mux2_1)
+                     0.29841    0.00000    1.34797 ^ data_out[0] (out)
+                                           1.34797   data arrival time
+
+                     0.10000    0.00000    0.00000   clock bus (rise edge)
+                                0.00000    0.00000   clock network delay (ideal)
+                                0.05000    0.05000   clock uncertainty
+                                0.00000    0.05000   clock reconvergence pessimism
+                                0.10000    0.15000   output external delay
+                                           0.15000   data required time
+-----------------------------------------------------------------------------------------
+                                           0.15000   data required time
+                                          -1.34797   data arrival time
+-----------------------------------------------------------------------------------------
+                                           1.19797   slack (MET)
+
+
+END tag_data min
+BEGIN stored min
+Startpoint: _665_ (rising edge-triggered flip-flop clocked by bus)
+Endpoint: data_out[0] (output port clocked by bus)
+Path Group: bus
+Path Type: min
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                     0.10000    0.00000    0.00000   clock bus (rise edge)
+                                0.00000    0.00000   clock network delay (ideal)
+                     0.10000    0.00000    0.00000 ^ _665_/CLK (sky130_fd_sc_hd__dfrtp_1)
+     2    0.00392    0.09516    0.66414    0.66414 ^ _665_/Q (sky130_fd_sc_hd__dfrtp_1)
+     1    0.00227    0.06461    0.09859    0.76274 v _442_/Y (sky130_fd_sc_hd__nand2_1)
+     1    0.00189    0.05010    0.07711    0.83984 ^ _444_/Y (sky130_fd_sc_hd__nand2_1)
+     1    0.02000    0.29841    0.40275    1.24260 ^ _448_/X (sky130_fd_sc_hd__mux2_1)
+                     0.29841    0.00000    1.24260 ^ data_out[0] (out)
+                                           1.24260   data arrival time
+
+                     0.10000    0.00000    0.00000   clock bus (rise edge)
+                                0.00000    0.00000   clock network delay (ideal)
+                                0.05000    0.05000   clock uncertainty
+                                0.00000    0.05000   clock reconvergence pessimism
+                                0.10000    0.15000   output external delay
+                                           0.15000   data required time
+-----------------------------------------------------------------------------------------
+                                           0.15000   data required time
+                                          -1.24260   data arrival time
+-----------------------------------------------------------------------------------------
+                                           1.09260   slack (MET)
+
+
+END stored min
+BEGIN write min
+Startpoint: tag[0] (input port clocked by bus)
+Endpoint: _613_ (rising edge-triggered flip-flop clocked by bus)
+Path Group: bus
+Path Type: min
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                     0.10000    0.00000    0.00000   clock bus (rise edge)
+                                0.00000    0.00000   clock network delay (ideal)
+                                0.25000    0.25000 ^ input external delay
+    10    0.02289    0.10000    0.00000    0.25000 ^ tag[0] (in)
+     1    0.00185    0.06296    0.22367    0.47367 ^ _386_/X (sky130_fd_sc_hd__mux2_1)
+                     0.06296    0.00000    0.47367 ^ _613_/D (sky130_fd_sc_hd__dfrtp_1)
+                                           0.47367   data arrival time
+
+                     0.10000    0.00000    0.00000   clock bus (rise edge)
+                                0.00000    0.00000   clock network delay (ideal)
+                                0.05000    0.05000   clock uncertainty
+                                0.00000    0.05000   clock reconvergence pessimism
+                                           0.05000 ^ _613_/CLK (sky130_fd_sc_hd__dfrtp_1)
+                               -0.07041   -0.02041   library hold time
+                                          -0.02041   data required time
+-----------------------------------------------------------------------------------------
+                                          -0.02041   data required time
+                                          -0.47367   data arrival time
+-----------------------------------------------------------------------------------------
+                                           0.49408   slack (MET)
+
+
+END write min
+BEGIN feedback min
+Startpoint: _600_ (rising edge-triggered flip-flop clocked by bus)
+Endpoint: _600_ (rising edge-triggered flip-flop clocked by bus)
+Path Group: bus
+Path Type: min
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                     0.10000    0.00000    0.00000   clock bus (rise edge)
+                                0.00000    0.00000   clock network delay (ideal)
+                     0.10000    0.00000    0.00000 ^ _600_/CLK (sky130_fd_sc_hd__dfrtp_1)
+     2    0.00376    0.09324    0.66203    0.66203 ^ _600_/Q (sky130_fd_sc_hd__dfrtp_1)
+     1    0.00185    0.05461    0.15869    0.82072 ^ _403_/X (sky130_fd_sc_hd__lpflow_inputiso1p_1)
+                     0.05461    0.00000    0.82072 ^ _600_/D (sky130_fd_sc_hd__dfrtp_1)
+                                           0.82072   data arrival time
+
+                     0.10000    0.00000    0.00000   clock bus (rise edge)
+                                0.00000    0.00000   clock network delay (ideal)
+                                0.05000    0.05000   clock uncertainty
+                                0.00000    0.05000   clock reconvergence pessimism
+                                           0.05000 ^ _600_/CLK (sky130_fd_sc_hd__dfrtp_1)
+                               -0.06851   -0.01851   library hold time
+                                          -0.01851   data required time
+-----------------------------------------------------------------------------------------
+                                          -0.01851   data required time
+                                          -0.82072   data arrival time
+-----------------------------------------------------------------------------------------
+                                           0.83923   slack (MET)
+
+
+END feedback min
+worst slack min 0.49408
+BEGIN max_capacitance
+max capacitance
+
+Pin                                       Limit        Cap      Slack
+---------------------------------------------------------------------
+_296_/Y                                 0.02931    0.03992   -0.01061 (VIOLATED)
+_440_/Y                                 0.02015    0.02851   -0.00836 (VIOLATED)
+_315_/X                                 0.04853    0.04952   -0.00099 (VIOLATED)
+_305_/X                                 0.04853    0.04910   -0.00057 (VIOLATED)
+
+END max_capacitance
+BEGIN max_slew
+max slew
+
+Pin                                       Limit       Slew      Slack
+---------------------------------------------------------------------
+_440_/Y                                 1.49208    2.00363   -0.51155 (VIOLATED)
+_441_/B1_N                              1.50000    2.00363   -0.50363 (VIOLATED)
+_448_/S                                 1.50000    2.00363   -0.50363 (VIOLATED)
+_455_/S                                 1.50000    2.00363   -0.50363 (VIOLATED)
+_462_/S                                 1.50000    2.00363   -0.50363 (VIOLATED)
+_469_/S                                 1.50000    2.00363   -0.50363 (VIOLATED)
+_476_/S                                 1.50000    2.00363   -0.50363 (VIOLATED)
+_483_/S                                 1.50000    2.00363   -0.50363 (VIOLATED)
+_490_/S                                 1.50000    2.00363   -0.50363 (VIOLATED)
+_497_/S                                 1.50000    2.00363   -0.50363 (VIOLATED)
+_296_/Y                                 1.47262    1.92885   -0.45624 (VIOLATED)
+_297_/S                                 1.50000    1.92885   -0.42885 (VIOLATED)
+_298_/S                                 1.50000    1.92885   -0.42885 (VIOLATED)
+_299_/S                                 1.50000    1.92885   -0.42885 (VIOLATED)
+_300_/S                                 1.50000    1.92885   -0.42885 (VIOLATED)
+_301_/S                                 1.50000    1.92885   -0.42885 (VIOLATED)
+_302_/S                                 1.50000    1.92885   -0.42885 (VIOLATED)
+_303_/S                                 1.50000    1.92885   -0.42885 (VIOLATED)
+_304_/S                                 1.50000    1.92885   -0.42885 (VIOLATED)
+_371_/S                                 1.50000    1.92885   -0.42885 (VIOLATED)
+_372_/B                                 1.50000    1.92885   -0.42885 (VIOLATED)
+_373_/A2                                1.50000    1.92885   -0.42885 (VIOLATED)
+_374_/S                                 1.50000    1.92885   -0.42885 (VIOLATED)
+_403_/SLEEP                             1.50000    1.92885   -0.42885 (VIOLATED)
+_315_/X                                 1.48617    1.49757   -0.01139 (VIOLATED)
+
+END max_slew
+CACHE_TIMING_COMPLETE

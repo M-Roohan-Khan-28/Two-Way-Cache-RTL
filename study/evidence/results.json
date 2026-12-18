@@ -1,0 +1,129 @@
+{
+  "inputs": {
+    "design.sv": "c307ebb06354fde65cf18a11e64281b0fc6e14f025770a87f3133571f2b1662e",
+    "cache_contract_test.sv": "bc5c760ea76291b5a6d7db83f353327e1710d74799d6314fa7a29a2e4eb6151c",
+    "valid_only.sv": "c146855110519acca54a6e9302d0ef879f63691a038624f81277b47c6cf628af",
+    "sky130_fd_sc_hd__tt_025C_1v80.lib": "8e78e14442062dba34d414fca6490b2f6b96038d4510d1438ca44fee31487135",
+    "compare.py": "43fcdf20cf7b9853d59a5c24b785d48a75174302041bcd90503e7df7af991d3b"
+  },
+  "commands": [
+    {
+      "name": "yosys",
+      "exit": 0,
+      "args": [
+        "yosys",
+        "-V"
+      ]
+    },
+    {
+      "name": "iverilog",
+      "exit": 0,
+      "args": [
+        "iverilog",
+        "-V"
+      ]
+    },
+    {
+      "name": "original-compile",
+      "exit": 0,
+      "args": [
+        "iverilog",
+        "-g2012",
+        "-s",
+        "cache_contract_test",
+        "-o",
+        "original",
+        "original.sv",
+        "test.sv"
+      ]
+    },
+    {
+      "name": "original-test",
+      "exit": 0,
+      "args": [
+        "vvp",
+        "original"
+      ]
+    },
+    {
+      "name": "original-map",
+      "exit": 0,
+      "args": [
+        "yosys",
+        "-s",
+        "original.ys"
+      ]
+    },
+    {
+      "name": "valid_only-compile",
+      "exit": 0,
+      "args": [
+        "iverilog",
+        "-g2012",
+        "-s",
+        "cache_contract_test",
+        "-o",
+        "valid_only",
+        "valid_only.sv",
+        "test.sv"
+      ]
+    },
+    {
+      "name": "valid_only-test",
+      "exit": 0,
+      "args": [
+        "vvp",
+        "valid_only"
+      ]
+    },
+    {
+      "name": "valid_only-map",
+      "exit": 0,
+      "args": [
+        "yosys",
+        "-s",
+        "valid_only.ys"
+      ]
+    },
+    {
+      "name": "fault-compile",
+      "exit": 0,
+      "args": [
+        "iverilog",
+        "-g2012",
+        "-s",
+        "cache_contract_test",
+        "-o",
+        "fault",
+        "fault.sv",
+        "test.sv"
+      ]
+    },
+    {
+      "name": "fault-test",
+      "exit": 1,
+      "args": [
+        "vvp",
+        "fault"
+      ]
+    }
+  ],
+  "yosys": "Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)",
+  "iverilog": "Icarus Verilog version 13.0 (devel) ()",
+  "original": {
+    "checks": 1639,
+    "writes": 324,
+    "resets": 2,
+    "area_um2": 4534.3488,
+    "cells": 397,
+    "netlist_sha256": "6c4b3509e4cf158d2ba0fb0ec7416bac2f6ef69800cb8dc25cd0e0aae8f1553a"
+  },
+  "valid_only": {
+    "checks": 1639,
+    "writes": 324,
+    "resets": 2,
+    "area_um2": 3666.016,
+    "cells": 215,
+    "netlist_sha256": "a1827a2a2694d5cdafed374d58faef0d8caddbee8d970cadaa6df41d49137e04"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "good": {
+    "exit": 0,
+    "input_sha256": "ba5431d48e53c0550dc37280bd2b31bbfa37b45de0dfa8accb5d8ec95d21a9fb"
+  },
+  "wrong": {
+    "exit": 1,
+    "input_sha256": "50b8d6c0adb48308f6b0108433b27d7f0fe2eda54157189a94320f29cd83467a"
+  }
+}

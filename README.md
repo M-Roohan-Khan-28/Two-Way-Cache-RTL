@@ -1,5 +1,7 @@
 # Two-Way Set-Associative Cache RTL
 
+[SKY130 reset experiment](study/README.md) compares two storage policies, including the trade-off between cell area and data erasure.
+
 **SystemVerilog · Four sets · Tag and data lookup**
 
 A compact two-way, four-set cache array with valid bits, 3-bit tags, and one 8-bit data item per entry. Writes explicitly select the destination way; reads compare both ways and return hit status and matching data.
