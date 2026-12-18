@@ -1,0 +1,2 @@
+CACHE_CONTRACT_PASS checks=1639 writes=324 resets=2 seed=0x28CACE17
+cache_contract_test.sv:124: $finish called at 4259000 (1ps)

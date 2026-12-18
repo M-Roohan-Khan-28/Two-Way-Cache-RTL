@@ -1,5 +1,7 @@
 # Resetting only the valid bits
 
+**[Timing follow-up](TIMING.md)** · After addressing slow-corner capacitance and transition violations, the valid-bit mapping used 18.56% less cell area. Both resized versions passed the same 1,639 checks on mapped logic.
+
 The released cache clears its data, tags and valid bits asynchronously. The [experimental alternative](valid_only.sv) resets only eight valid bits. A complete write installs the tag and byte together before the entry becomes observable. Misses still return zero and way 0 still wins duplicate tags.
 
 **Do not use this version where reset must erase stored data.** Old payloads remain in the flops after invalidation. The original [RTL](../rtl/design.sv) remains the default.
